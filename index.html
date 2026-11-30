@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إهداء وتكريم خاص</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(180deg, #1e62b5 0%, #68a4e8 50%, #cde4fa 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .instruction {
+            color: #ffffff;
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            animation: pulse 1.8s infinite;
+            transition: opacity 0.5s ease;
+        }
+
+        .box-container {
+            position: relative;
+            width: 100%;
+            max-width: 450px;
+            aspect-ratio: 3 / 4;
+            cursor: pointer;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .box-container:hover {
+            transform: scale(1.02);
+        }
+
+        .box-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
+        }
+
+        #closedImg {
+            opacity: 1;
+            transform: scale(1);
+            z-index: 2;
+        }
+
+        #openedImg {
+            opacity: 0;
+            transform: scale(0.92);
+            z-index: 1;
+        }
+
+        .box-container.is-open #closedImg {
+            opacity: 0;
+            transform: scale(1.08);
+            pointer-events: none;
+        }
+
+        .box-container.is-open #openedImg {
+            opacity: 1;
+            transform: scale(1);
+            z-index: 3;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="instruction" id="hintText">✨ اضغط على العلبة لفتح الإهداء ✨</div>
+
+    <div class="box-container" id="giftBox" onclick="openBox()">
+        <img src="closed.jpg" alt="علبة مغلقة" class="box-image" id="closedImg">
+        <img src="opened.png" alt="درع تكريم" class="box-image" id="openedImg">
+    </div>
+
+    <script>
+        function openBox() {
+            const box = document.getElementById('giftBox');
+            const hint = document.getElementById('hintText');
+            
+            box.classList.add('is-open');
+            hint.style.animation = 'none';
+            hint.innerText = '🎉 كل الشكر والتقدير 🎉';
+        }
+    </script>
+
+</body>
+</html>
